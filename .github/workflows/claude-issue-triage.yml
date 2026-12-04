@@ -38,6 +38,7 @@ jobs:
             2. Lee el código relevante (Read/Grep/Glob) para ubicar la causa probable. No modifiques archivos.
             3. Labels: ejecuta `gh label list` y usa SOLO labels existentes (no crees nuevos). Asigna con `gh issue edit ${{ github.event.issue.number }} --add-label "..."`: un tipo (bug, enhancement, question, documentation) y, si existen, área/severidad. Si el evento es `edited` y cambió la clasificación, quita labels obsoletos con `--remove-label`.
             4. Diagnóstico: publica UN solo comentario que empiece con `<!-- claude-triage -->`. Antes, busca si ya existe un comentario con ese marcador (`gh api repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments`); si existe, actualízalo (`gh api -X PATCH repos/${{ github.repository }}/issues/comments/<id> -f body=...`) en vez de crear otro. Si no existe, usa `gh issue comment`.
+               El comentario DEBE estar en formato Markdown válido de GitHub (encabezados, negritas, listas, bloques de código con ``` y nombres de archivo/función entre `backticks`) para que se renderice bien en GitHub.
                Contenido del comentario:
                - **Resumen** del problema
                - **Tipo y severidad**
