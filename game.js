@@ -103,6 +103,7 @@ function clearLines() {
       r++;
     }
   }
+  Records.onLock(cleared);
   if (cleared) {
     lines += cleared;
     score += (LINE_SCORES[cleared] || 0) * level;
@@ -224,6 +225,7 @@ function endGame() {
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  Records.onGameOver(score, lines);
 }
 
 function togglePause() {
@@ -257,6 +259,7 @@ function loop(ts) {
 }
 
 function init() {
+  Records.resetRun();
   board = createBoard();
   score = 0;
   lines = 0;
@@ -275,6 +278,7 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
+  if (e.target instanceof HTMLInputElement) return; // escribiendo nombre
   if (e.code === 'KeyP') { togglePause(); return; }
   if (paused || gameOver) return;
   switch (e.code) {
@@ -301,4 +305,5 @@ document.addEventListener('keydown', e => {
 
 restartBtn.addEventListener('click', init);
 
-init();
+// La partida arranca desde la pantalla de inicio (records.js, boton Jugar).
+gameOver = true;
