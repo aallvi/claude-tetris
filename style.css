@@ -163,3 +163,35 @@ kbd {
 #restart-btn:hover {
   background: #9bbdff;
 }
+
+/* ---- Skins ---- */
+#skin-select {
+  background: #22223a;
+  color: #aaa;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+body.skin-neon { background: #000; }
+body.skin-neon #board,
+body.skin-neon #next-canvas { background: #000; border-color: #00f0ff; box-shadow: 0 0 18px rgba(0, 240, 255, 0.45); }
+body.skin-neon .game-title { color: #ff2fd6; text-shadow: 0 0 18px #ff2fd6; }
+body.skin-neon .value { color: #39ff14; text-shadow: 0 0 8px #39ff14; }
+
+body.skin-pastel { background: #f3e9f2; color: #5a4a66; }
+body.skin-pastel #board,
+body.skin-pastel #next-canvas { background: #fdf6f9; border-color: #e0cfe0; box-shadow: 0 0 30px rgba(180, 150, 190, 0.35); }
+body.skin-pastel .game-title { color: #b88ad0; text-shadow: none; }
+body.skin-pastel .value { color: #8a6aa8; }
+body.skin-pastel .label { color: #9a88a8; }
+body.skin-pastel .controls li { color: #7a6a88; }
+body.skin-pastel kbd { background: #fff; border-color: #d8c8e0; color: #7a6a88; }
+body.skin-pastel #skin-select { background: #fff; color: #5a4a66; border-color: #d8c8e0; }
+
+body.skin-pixel #board,
+body.skin-pixel #next-canvas { background: #14141c; border-radius: 0; border: 3px solid #4a4a6a; }
+body.skin-pixel .game-title,
+body.skin-pixel .value { font-family: 'Courier New', Courier, monospace; }
